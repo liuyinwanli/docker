@@ -1,0 +1,64 @@
+name: xxx  # 💡 强行指定项目名字！
+services:
+    xrust:
+        container_name: xrustc
+        build:
+            context: .
+            dockerfile: Dockerfile.rust
+        # working_dir: /usr/src/rust_quant
+        environment:
+            RUSTFLAGS: "-A warnings"
+        volumes:
+            - ./xrusts:/usr/src/xrusts
+
+        tty: true        # 分配虚拟终端（等同于 -t）
+        stdin_open: true # 保持标准输入打开（等同于 -i），允许你和容器频繁互动
+        # command: sh -c "cargo build --release -p rust-quant-cli && ./target/release/rust_quant"
+    xpython:
+        container_name: xpythonc
+        build:
+            context: .
+            dockerfile: Dockerfile.python
+        volumes:
+            - ./xpython:/usr/src/xpythons
+
+        tty: true        # 分配虚拟终端（等同于 -t）
+        stdin_open: true # 保持标准输入打开（等同于 -i），允许你和容器频繁互动
+        # command: sh -c "cargo build --release -p rust-quant-cli && ./target/release/rust_quant"
+    postgres:
+        image: postgres:18
+        container_name: postgresc
+        restart: always
+        environment:
+            POSTGRES_USER: ll
+            POSTGRES_PASSWORD: hello
+            POSTGRES_DB: mine
+        ports:
+            - "5432:5432"
+        volumes:
+            - ./data/postgresql:/var/lib/postgresql/data
+        command: ["postgres", "-c", "max_connections=1000"]
+    mysql:
+        image: mysql:8
+        container_name: mysqlc
+        restart: always
+        environment:
+            MYSQL_ROOT_USER: root
+            MYSQL_ROOT_PASSWORD: example
+            MYSQL_DATABASE: test
+        ports:
+            - "3306:3306"
+        volumes:
+            - ./data/mysql:/var/lib/mysql
+    redis:
+        image: redis:8
+        container_name: redisc
+        restart: always
+        ports:
+            - "6379:6379" # 映射端口：宿主机6379 -> 容器6379
+        volumes:
+            - ./data/redis:/data
+            - ./config/redis/redis.conf:/usr/local/etc/redis/redis.conf
+        command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+networks:
+    default:

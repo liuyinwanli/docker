@@ -1,0 +1,14 @@
+# Use an official Rust image as the base image
+FROM rust:latest
+# # 1. 先安装编译 sqlx-cli 所需的系统底层依赖
+# RUN apt-get update && apt-get install -y libssl-dev pkg-config && rm -rf /var/lib/apt/lists/*
+
+# # 2. 核心：在容器内安装 sqlx-cli 工具
+# RUN cargo install sqlx-cli --no-default-features --features postgres
+
+
+# 2. 在容器里创建两个文件夹，保持它们同级
+
+WORKDIR /usr/src/xrusts
+# COPY  ./xrusts . 与volumes重复
+
