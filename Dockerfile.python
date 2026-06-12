@@ -1,5 +1,6 @@
 # Use an official Rust image as the base image
 FROM python:latest
+RUN pip config set global.index-url https://tsinghua.edu.cn
 
 
 # 2. 在容器里创建两个文件夹，保持它们同级

@@ -1,10 +1,9 @@
 
-/config/*
 /data/*
 /xpythons/*
 /xrusts/*
 
-!/config/.gitkeep
+
 !/data/.gitkeep
 !/xpythons/.gitkeep
 !/xrusts/.gitkeep

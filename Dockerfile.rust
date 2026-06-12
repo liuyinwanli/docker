@@ -8,7 +8,8 @@ FROM rust:latest
 
 
 # 2. 在容器里创建两个文件夹，保持它们同级
-
+COPY config/cargo.config.toml /root/.cargo/config.toml
 WORKDIR /usr/src/xrusts
+
 # COPY  ./xrusts . 与volumes重复
 

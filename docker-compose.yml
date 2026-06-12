@@ -28,7 +28,7 @@ services:
     postgres:
         image: postgres:18
         container_name: postgresc
-        restart: always
+        restart: no
         environment:
             POSTGRES_USER: ll
             POSTGRES_PASSWORD: hello
@@ -41,7 +41,7 @@ services:
     mysql:
         image: mysql:8
         container_name: mysqlc
-        restart: always
+        restart: no
         environment:
             MYSQL_ROOT_USER: root
             MYSQL_ROOT_PASSWORD: example
@@ -53,7 +53,7 @@ services:
     redis:
         image: redis:8
         container_name: redisc
-        restart: always
+        restart: no
         ports:
             - "6379:6379" # 映射端口：宿主机6379 -> 容器6379
         volumes:
