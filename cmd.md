@@ -1,0 +1,1 @@
+ cargo run --release --bin c61 --features esp32c6

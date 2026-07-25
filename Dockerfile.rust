@@ -1,15 +1,12 @@
 # Use an official Rust image as the base image
 FROM rust:latest
-# # 1. 先安装编译 sqlx-cli 所需的系统底层依赖
-# RUN apt-get update && apt-get install -y libssl-dev pkg-config && rm -rf /var/lib/apt/lists/*
+RUN rustup target add riscv32imac-unknown-none-elf
+COPY ./config/cargo.config.toml /root/.cargo/config.toml
+COPY ./config/69-probe-rs.rules /etc/udev/rules.d/69-probe-rs.rules
 
-# # 2. 核心：在容器内安装 sqlx-cli 工具
-# RUN cargo install sqlx-cli --no-default-features --features postgres
+RUN cargo install esp-config --features=tui --locked
+RUN cargo install --locked esp-generate
+RUN cargo install --locked probe-rs-tools
+RUN cargo install --locked espflash
 
-
-# 2. 在容器里创建两个文件夹，保持它们同级
-COPY config/cargo.config.toml /root/.cargo/config.toml
 WORKDIR /usr/src/xrusts
-
-# COPY  ./xrusts . 与volumes重复
-

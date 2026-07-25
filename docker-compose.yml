@@ -6,13 +6,19 @@ services:
             context: .
             dockerfile: Dockerfile.rust
         # working_dir: /usr/src/rust_quant
+        restart: always
         environment:
             RUSTFLAGS: "-A warnings"
         volumes:
             - ./xrusts:/usr/src/xrusts
-
+        # network_mode: "host"
         tty: true        # 分配虚拟终端（等同于 -t）
         stdin_open: true # 保持标准输入打开（等同于 -i），允许你和容器频繁互动
+        devices:
+            # - "/dev/ttyACM0:/dev/ttyACM0"
+            # - "/dev/ttyACM1:/dev/ttyACM1"
+            # - "/dev/bus/usb:/dev/bus/usb"
+
         # command: sh -c "cargo build --release -p rust-quant-cli && ./target/release/rust_quant"
     xpython:
         container_name: xpythonc
@@ -30,13 +36,14 @@ services:
         container_name: postgresc
         restart: no
         environment:
-            POSTGRES_USER: ll
-            POSTGRES_PASSWORD: hello
-            POSTGRES_DB: mine
+            POSTGRES_USER: xuser
+            POSTGRES_PASSWORD: xpassword
+            POSTGRES_DB: xdb
+        # network_mode: "host" #与ports冲突，选其一
         ports:
             - "5432:5432"
         volumes:
-            - ./data/postgresql:/var/lib/postgresql/data
+            - ./data/postgresql:/var/lib/postgresql
         command: ["postgres", "-c", "max_connections=1000"]
     mysql:
         image: mysql:8

@@ -1,10 +1,7 @@
 # Use an official Rust image as the base image
 FROM python:latest
-RUN pip config set global.index-url https://tsinghua.edu.cn
-
-
-# 2. 在容器里创建两个文件夹，保持它们同级
-
+# RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple && pip config set global.trusted-host pypi.tuna.tsinghua.edu.cn
+COPY ./config/python.pip.conf /root/.config/pip/pip.conf
 WORKDIR /usr/src/xpythons
 # 与volumes重复
 # COPY  ./xpythons .
