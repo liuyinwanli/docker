@@ -6,7 +6,8 @@ services:
             context: .
             dockerfile: Dockerfile.rust
         # working_dir: /usr/src/rust_quant
-        restart: always
+        # restart: always
+        restart: no
         environment:
             RUSTFLAGS: "-A warnings"
         volumes:
@@ -17,7 +18,7 @@ services:
         devices:
             # - "/dev/ttyACM0:/dev/ttyACM0"
             # - "/dev/ttyACM1:/dev/ttyACM1"
-            # - "/dev/bus/usb:/dev/bus/usb"
+            - "/dev/bus/usb:/dev/bus/usb"
 
         # command: sh -c "cargo build --release -p rust-quant-cli && ./target/release/rust_quant"
     xpython:
